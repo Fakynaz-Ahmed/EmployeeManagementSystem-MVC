@@ -1,0 +1,41 @@
+﻿@model LoginViewModel 
+
+@{
+	ViewData["Title"]="Login";
+	Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+
+<div class="main-w3layouts wrapper">
+	<h1> Login </h1>
+	<div class="main-agileinfo">
+		<div class="agileits-top">
+			<form asp-controller="Account" asp-action="Login" method="post">
+				<div asp-validation-summary="ModelOnly"></div>
+
+				<input class="text" style="margin-bottom:10px" asp-for="Email" placeholder="Email">
+				<span asp-validation-for="Email" class="text-danger"></span>
+				<br />
+				<input class="text" style="margin-bottom:10px" asp-for="Password" placeholder="Password">
+				<span asp-validation-for="Password" class="text-danger"></span>
+				<br />
+			
+
+				<div class="wthree-text">
+					<label class="anim">
+						<input asp-for="RememberMe" class="checkbox">
+						<span>Remember Me</span>
+					</label>
+					<div class="clear"> </div>
+				</div>
+
+
+
+				<input type="submit" value="LOGIN">
+			</form>
+			<p>Do Not you have an Account? <a asp-controller="Account" asp-action="Register"> Sign Up!</a></p>
+			<p> <a asp-controller="Account" asp-action="ForgetPassword"> Forget Password </a></p>
+
+		</div>
+	</div>
+</div>
